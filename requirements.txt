@@ -1,0 +1,10 @@
+# 核心流程（建库、索引、引用审计、思维导图、打包）只用 Python 标准库。
+# 下面这些用于素材入库：下载视频、西交 LMS 登录与下载、语音转写、提取 PPT/PDF。
+requests>=2.31
+playwright>=1.40
+faster-whisper>=1.0
+python-pptx>=1.0
+PyMuPDF>=1.24
+# 系统级依赖：ffmpeg、ffprobe（必需，用于音轨提取与转写）、pandoc（可选，用于 DOCX 输出）。
+# 西交 LMS 脚本使用本机 Edge（channel=msedge）；没有 Edge 时运行 playwright install chromium。
+# 有 NVIDIA GPU 时 faster-whisper 会自动尝试 CUDA，失败时回退到 CPU/int8。

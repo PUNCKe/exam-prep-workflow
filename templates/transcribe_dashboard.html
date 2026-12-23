@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{COURSE}} · 转写进度</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --card2:#1d212a; --line:#2a2f3a;
+    --text:#e6edf3; --muted:#8b949e; --accent:#4f8cff; --accent2:#8a63ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --pending:#6e7681;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 22px 60px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-size:22px;margin:0;letter-spacing:.3px}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);
+    border-radius:999px;color:var(--muted);font-size:12px;background:var(--card)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--pending);display:inline-block}
+  .dot.live{background:var(--ok);box-shadow:0 0 0 4px rgba(63,185,80,.15)}
+  .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .big{font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+  .big small{font-size:18px;font-weight:500;color:var(--muted);margin-left:4px}
+  .bar{height:12px;background:#0b0e13;border-radius:999px;overflow:hidden;margin:12px 0 10px;
+    border:1px solid #202531}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s ease}
+  .bar.small{height:8px;margin:8px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat b{display:block;font-size:18px;font-weight:600}
+  .stat span{color:var(--muted);font-size:12px}
+  .current{display:flex;flex-direction:column;justify-content:center}
+  .current h2{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 8px}
+  .current .name{font-size:16px;font-weight:600;word-break:break-all}
+  .current .meta{color:var(--muted);font-size:12px;margin-top:8px}
+  .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+  .toolbar button{background:var(--card);color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}
+  .toolbar button.on{color:var(--text);border-color:var(--accent);background:rgba(79,140,255,.12)}
+  .toolbar .spacer{flex:1}
+  table{width:100%;border-collapse:separate;border-spacing:0 6px}
+  th{font-size:12px;color:var(--muted);text-align:left;font-weight:500;padding:0 10px 4px}
+  td{background:var(--card);padding:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px}
+  td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+  tr.row:hover td{background:var(--card2)}
+  tr.row.active td{background:rgba(79,140,255,.08)}
+  .fname{display:flex;align-items:center;gap:9px;min-width:0}
+  .fname .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .tag.transcribing{color:var(--accent);border-color:rgba(79,140,255,.4);background:rgba(79,140,255,.08)}
+  .tag.done{color:var(--ok);border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.08)}
+  .tag.failed,.tag.bad_video{color:var(--bad);border-color:rgba(248,81,73,.4);background:rgba(248,81,73,.08)}
+  .tag.pending,.tag.missing{color:var(--pending)}
+  .num{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .empty{color:var(--muted);text-align:center;padding:40px 0}
+  footer{color:var(--muted);font-size:12px;margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>{{COURSE}} · 转写进度</h1>
+      <div class="sub" id="sub">等待监听写入状态…</div>
+    </div>
+    <div class="pill"><span class="dot" id="livedot"></span><span id="livetext">连接中</span></div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="big" id="pct">0<small>%</small></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="sub" id="overallline">0 / 0 段</div>
+      <div class="stats">
+        <div class="stat"><b id="done">0</b><span>已完成</span></div>
+        <div class="stat"><b id="pending">0</b><span>待转写</span></div>
+        <div class="stat"><b id="bad">0</b><span>异常</span></div>
+        <div class="stat"><b id="trans">0</b><span>转写中</span></div>
+      </div>
+    </section>
+    <section class="card current">
+      <h2>当前文件</h2>
+      <div class="name" id="current">—</div>
+      <div class="bar small"><i id="cbar"></i></div>
+      <div class="meta" id="cmeta">等待开始</div>
+    </section>
+  </div>
+
+  <div class="toolbar">
+    <button data-f="all" class="on">全部</button>
+    <button data-f="transcribing">转写中</button>
+    <button data-f="pending">待转写</button>
+    <button data-f="done">已完成</button>
+    <button data-f="bad">异常</button>
+    <span class="spacer"></span>
+    <span class="sub" id="updated"></span>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:52%">文件</th><th>时长</th><th style="width:24%">进度</th><th>状态</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" style="display:none">没有符合条件的文件</div>
+  <footer>{{COURSE}} · 每 3 秒自动刷新 · 关闭本页不影响转写</footer>
+</div>
+
+<script>
+const STATUS_FILE = "{{STATUS_FILE}}";
+let filter = localStorage.getItem("tr_filter") || "all";
+
+function statusText(s){
+  return {done:"已完成", transcribing:"转写中", pending:"待转写", failed:"失败", bad_video:"坏文件", missing:"未下载"}[s] || s;
+}
+function matches(f, f2){
+  if(f2 === "all") return true;
+  if(f2 === "bad") return f.status === "bad_video" || f.status === "failed";
+  return f.status === f2;
+}
+
+function render(d){
+  if(!d) return;
+  const o = d.overall || {};
+  const pct = o.percent || 0;
+  document.getElementById("pct").innerHTML = pct.toFixed(1) + "<small>%</small>";
+  document.getElementById("bar").style.width = Math.min(100, pct) + "%";
+  document.getElementById("overallline").textContent =
+    (o.segments_done||0) + " / " + (o.segments_total||0) + " 段完成" +
+    (o.segments_bad ? " · " + o.segments_bad + " 段坏文件" : "");
+  document.getElementById("done").textContent = o.segments_done || 0;
+  document.getElementById("pending").textContent = o.segments_pending || 0;
+  document.getElementById("bad").textContent = (o.segments_bad||0) + (o.segments_failed||0);
+  document.getElementById("trans").textContent = o.segments_transcribing || 0;
+  document.getElementById("updated").textContent = "更新于 " + (d.generated_at || "");
+  document.getElementById("sub").textContent = d.course || "";
+
+  const cur = d.current;
+  const livedot = document.getElementById("livedot");
+  if(cur && cur.stem){
+    livedot.className = "dot live";
+    document.getElementById("livetext").textContent = "转写中";
+    document.getElementById("current").textContent = cur.stem;
+    document.getElementById("cbar").style.width = (cur.percent||0) + "%";
+    document.getElementById("cmeta").textContent = (cur.stage || "转写") + " · " + (cur.percent||0).toFixed(1) + "%";
+  } else {
+    livedot.className = "dot";
+    document.getElementById("livetext").textContent = "空闲";
+    document.getElementById("current").textContent = "—";
+    document.getElementById("cbar").style.width = "0%";
+    document.getElementById("cmeta").textContent = o.segments_pending ? "等待下一段" : "全部完成";
+  }
+
+  const files = (d.files || []).filter(f => matches(f, filter));
+  const rows = document.getElementById("rows");
+  rows.innerHTML = files.map(f => {
+    const isCur = cur && f.name === cur.stem;
+    return `<tr class="row ${isCur?'active':''}">
+      <td><div class="fname"><span class="dot ${isCur?'live':''}"></span><span class="n" title="${f.raw}">${f.name}</span></div></td>
+      <td class="num">${f.duration_min ? f.duration_min.toFixed(0) + " 分" : "—"}</td>
+      <td><div class="bar small"><i style="width:${Math.min(100, f.progress||0)}%"></i></div><div class="num" style="font-size:11px;margin-top:3px">${(f.progress||0).toFixed(1)}%</div></td>
+      <td><span class="tag ${f.status}">${statusText(f.status)}</span></td>
+    </tr>`;
+  }).join("");
+  document.getElementById("empty").style.display = files.length ? "none" : "block";
+}
+
+document.querySelectorAll(".toolbar button").forEach(b => {
+  if(b.dataset.f === filter){ document.querySelectorAll(".toolbar button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); }
+  b.onclick = () => {
+    filter = b.dataset.f; localStorage.setItem("tr_filter", filter);
+    document.querySelectorAll(".toolbar button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    render(window.TRANSCRIBE_STATUS);
+  };
+});
+
+function loadStatus(){
+  const old = document.getElementById("status-script");
+  const s = document.createElement("script");
+  s.id = "status-script";
+  s.src = STATUS_FILE + "?t=" + Date.now();
+  s.onload = () => { if(old) old.remove(); render(window.TRANSCRIBE_STATUS); };
+  s.onerror = () => { if(old) old.remove(); };
+  document.head.appendChild(s);
+}
+
+loadStatus();
+setInterval(loadStatus, 3000);
+</script>
+</body>
+</html>

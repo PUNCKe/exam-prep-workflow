@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 课程素材与本地生成物，不要提交
+/01_视频/
+/02_音频/
+/03_转写/
+/05_课件/
+/06_教材/
+/07_试卷/
+/_lms/
+/_batch/
+/_work/
+/_输出文件/
+*.mp4
+*.mkv
+*.m4a
+*.mp3
+*.wav
+*.zip
+
+# 个人课程工作区
+/课程/

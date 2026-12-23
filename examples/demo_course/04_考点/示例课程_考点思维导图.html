@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例课程 社会学导论 考点思维导图</title>
+<style>
+:root{--must:#c0392b;--key:#d35400;--maybe:#2471a3;--no:#7f8c8d;--compare:#7d3c98;--ink:#1f2933;--muted:#667085;--line:#d7dee8;--bg:#f4f6f9;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#16324f,#245b8a);color:#fff;padding:24px 28px 20px}
+header h1{margin:0 0 6px;font-size:25px} header p{margin:0;color:#d7e6f5;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 50px}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:12px}
+.toolbar input{flex:1 1 220px;min-width:180px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;outline:none}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+button:hover{background:#eef4fa} button.primary{background:#245b8a;color:#fff;border-color:#245b8a}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.d-must{background:var(--must)} .d-key{background:var(--key)} .d-maybe{background:var(--maybe)} .d-no{background:var(--no)} .d-compare{background:var(--compare)}
+.stats{color:var(--muted);font-size:12px;margin-left:auto}
+.root-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:4px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.root-label strong{font-size:17px;color:#16324f} .root-label span{color:var(--muted);font-size:12px}
+.tree{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:0 8px 24px rgba(22,50,79,.06)}
+details.node{margin:1px 0}
+details.node>summary{list-style:none;cursor:pointer;padding:4px 8px 4px 10px;border-left:3px solid transparent;border-radius:6px;display:flex;align-items:baseline;gap:8px}
+details.node>summary::-webkit-details-marker{display:none}
+details.node>summary::before{content:"▸";color:#98a2b3;font-size:11px;width:12px;flex:0 0 12px;transform:translateY(-1px)}
+details.node[open]>summary::before{content:"▾"}
+details.node>summary:hover{background:#f1f5fa}
+.title{font-size:14px}
+.badge{font-size:10.5px;color:#fff;padding:0 6px;border-radius:999px;line-height:1.7;white-space:nowrap;flex:0 0 auto}
+.b-must{background:var(--must)} .b-key{background:var(--key)} .b-maybe{background:var(--maybe)} .b-no{background:var(--no)} .b-compare{background:var(--compare)}
+.p-must>summary{border-left-color:var(--must)} .p-key>summary{border-left-color:var(--key)} .p-maybe>summary{border-left-color:var(--maybe)} .p-no>summary{border-left-color:var(--no)} .p-compare>summary{border-left-color:var(--compare)}
+.p-must>summary>.title{font-weight:700} .p-key>summary>.title{font-weight:600} .p-no>summary>.title{color:#8a949f}
+.children{margin-left:17px;padding-left:12px;border-left:1px dashed #cbd5e1}
+.hidden{display:none!important}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 0 8px}
+@media(max-width:640px){header{padding:20px 18px} header h1{font-size:21px} .tree{padding:10px} .title{font-size:13px}}
+@media print{body{background:#fff} header{background:#fff;color:#000;border-bottom:2px solid #000} header p{color:#333} .toolbar,.legend,footer{display:none} .wrap{max-width:none;padding:0} .tree{border:none;box-shadow:none;padding:0} details.node{break-inside:avoid}}
+</style></head><body>
+<header><h1>示例课程 社会学导论 考点思维导图</h1><p>15 个节点</p></header>
+<div class="wrap">
+<div class="toolbar">
+<input id="q" type="search" placeholder="搜索考点">
+<button class="primary" onclick="expandAll()">展开全部</button>
+<button onclick="collapseAll()">收起全部</button>
+<button onclick="filterPriority('must')">只看必考</button>
+<button onclick="filterPriority('key')">只看重点</button>
+<button onclick="resetAll()">重置</button>
+<button onclick="printAll()">打印 / PDF</button>
+<span class="stats" id="stats"></span>
+</div>
+<div class="legend"><span><i class="dot d-must"></i>必考</span><span><i class="dot d-key"></i>重点</span><span><i class="dot d-maybe"></i>可能考</span><span><i class="dot d-no"></i>不考</span><span><i class="dot d-compare"></i>对比</span></div>
+<div class="tree" id="tree">
+<div class="root-label"><strong>示例课程 社会学导论 考点思维导图</strong><span>15 个节点</span></div><details class="node p-info" data-p="info" open><summary><span class="title">考试信息</span></summary><div class="children"><details class="node p-info" data-p="info"><summary><span class="title">考试时间：2027-01-10 09:00-11:00</span></summary></details><details class="node p-info" data-p="info"><summary><span class="title">题型：填空、名词解释、简答、论述</span></summary></details></div></details><details class="node p-info" data-p="info" open><summary><span class="title">核心必考速览</span></summary><div class="children"><details class="node p-must" data-p="must"><summary><span class="title">社会学的想象力（定义）</span><span class="badge b-must">必考</span></summary></details><details class="node p-key" data-p="key"><summary><span class="title">个人困扰与公共议题</span><span class="badge b-key">重点</span></summary></details><details class="node p-no" data-p="no"><summary><span class="title">社会学发展简史</span><span class="badge b-no">不考</span></summary></details></div></details><details class="node p-info" data-p="info"><summary><span class="title">第01讲 课程导论</span></summary><div class="children"><details class="node p-info" data-p="info"><summary><span class="title">考试口径</span></summary><div class="children"><details class="node p-must" data-p="must"><summary><span class="title">社会学的想象力</span><span class="badge b-must">必考</span></summary></details><details class="node p-key" data-p="key"><summary><span class="title">个人困扰与公共议题</span><span class="badge b-key">重点</span></summary></details><details class="node p-no" data-p="no"><summary><span class="title">社会学发展简史</span><span class="badge b-no">不考</span></summary></details></div></details><details class="node p-info" data-p="info"><summary><span class="title">核心概念</span></summary><div class="children"><details class="node p-info" data-p="info"><summary><span class="title">社会学的想象力：定义、特征、例子</span></summary></details></div></details></div></details>
+</div><footer>由 exam-prep-workflow 生成 · 2026-12-23</footer></div>
+<script>
+const allDetails=Array.from(document.querySelectorAll('details.node'));
+document.getElementById('stats').textContent='节点 '+allDetails.length+' 个';
+function ownTitle(d){const s=d.querySelector(':scope > summary .title');return s?s.textContent:''}
+function showAncestors(d){let p=d.parentElement.closest('details');while(p){p.classList.remove('hidden');p.open=true;p=p.parentElement.closest('details')}}
+function showDescendants(d){d.querySelectorAll('details').forEach(x=>x.classList.remove('hidden'))}
+function resetVisibility(){allDetails.forEach(d=>d.classList.remove('hidden'))}
+function expandAll(){resetVisibility();allDetails.forEach(d=>d.open=true)}
+function collapseAll(){resetVisibility();allDetails.forEach(d=>d.open=false);allDetails.filter(d=>d.parentElement.closest('details')===null).forEach(d=>d.open=true)}
+function applyFilter(pred){resetVisibility();allDetails.forEach(d=>{d.open=false;d.classList.add('hidden')});const m=allDetails.filter(pred);m.forEach(d=>{d.classList.remove('hidden');showAncestors(d);showDescendants(d);d.open=true})}
+function filterPriority(p){applyFilter(d=>d.dataset.p===p||(p==='key'&&d.dataset.p==='must'))}
+function resetAll(){document.getElementById('q').value='';resetVisibility();allDetails.forEach(d=>d.open=false);allDetails.filter(d=>d.parentElement.closest('details')===null).forEach(d=>d.open=true)}
+document.getElementById('q').addEventListener('input',function(){const q=this.value.trim().toLowerCase();if(!q){resetAll();return}applyFilter(d=>ownTitle(d).toLowerCase().includes(q))});
+function printAll(){expandAll();window.print()}
+window.onbeforeprint=expandAll;
+</script></body></html>
