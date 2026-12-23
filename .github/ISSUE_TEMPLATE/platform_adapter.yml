@@ -1,0 +1,31 @@
+name: 新学校 / 新平台适配
+description: 为其他学校 LMS 或录屏平台增加下载与转写适配
+title: "[Adapter] "
+labels: ["enhancement", "help wanted"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: 学校与平台名称
+      placeholder: "例如：某大学 超星学习通 / 雨课堂"
+    validations:
+      required: true
+  - type: textarea
+    id: flow
+    attributes:
+      label: 登录与获取回放的方式
+      description: 登录方式、课程列表接口、回放地址怎么拿到，尽量脱敏描述
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: 视频特点
+      description: 单文件大小、是否有两路视频、服务器是否限制分块或并发、时长校验经验
+  - type: checkboxes
+    id: status
+    attributes:
+      label: 当前状态
+      options:
+        - label: 我愿意按 scripts/lms_*.py 的结构提交一个新脚本
+        - label: 我手里有可测试的课程回放

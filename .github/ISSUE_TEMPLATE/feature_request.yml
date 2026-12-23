@@ -1,0 +1,26 @@
+name: 功能建议
+description: 新功能、模板改进、流程优化
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题
+      description: 描述使用场景，而不是只给方案
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望它怎么工作
+  - type: dropdown
+    id: willing
+    attributes:
+      label: 是否愿意提交 PR
+      options:
+        - 愿意，我可以自己实现
+        - 愿意，但需要指导
+        - 只是提建议
+    validations:
+      required: true

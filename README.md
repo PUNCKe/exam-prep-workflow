@@ -1,5 +1,7 @@
 # exam-prep-workflow
 
+[![CI](https://github.com/PUNCKe/exam-prep-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/PUNCKe/exam-prep-workflow/actions/workflows/ci.yml)
+
 [English](README.en.md) | 中文
 
 一个面向大学课程期末考试的 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 技能（Skill）：把课程录屏、转写稿、PPT、教材和老师复习重点，整理成可背诵、可审计、可交付的备考资料库。
@@ -210,6 +212,14 @@ exam-prep-workflow/
 - 模拟卷与预测卷是自拟练习材料，不是真题；生成物会明确标注“自拟”。
 - 请遵守所在学校的学术规范，本工具用于整理复习资料，不用于考试作弊。
 - 病例式复盘见 [examples/anthropology_case.md](examples/anthropology_case.md)，已做匿名化处理。
+
+## 参与贡献
+
+欢迎一起维护：新学校 LMS 适配、macOS/Linux 实测、自动化测试、文档翻译和模板改进都需要人手。
+
+- 贡献方式、开发自查和代码约定见 [CONTRIBUTING.md](CONTRIBUTING.md)
+- 用 [Issues](https://github.com/PUNCKe/exam-prep-workflow/issues) 报 Bug 或提功能，用 [Discussions](https://github.com/PUNCKe/exam-prep-workflow/discussions) 提问和交流
+- 参与即表示同意 [行为准则](CODE_OF_CONDUCT.md)
 
 ## 许可
 

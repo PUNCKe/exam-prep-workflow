@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题与经验讨论
+    url: https://github.com/PUNCKe/exam-prep-workflow/discussions
+    about: 安装、用法、备考流程交流请到 Discussions；Bug 和明确的功能建议再开 Issue。
+  - name: 安全问题
+    url: https://github.com/PUNCKe/exam-prep-workflow/security/advisories/new
+    about: 请勿公开披露安全漏洞，使用私密报告。

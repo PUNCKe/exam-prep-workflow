@@ -1,5 +1,7 @@
 # exam-prep-workflow
 
+[![CI](https://github.com/PUNCKe/exam-prep-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/PUNCKe/exam-prep-workflow/actions/workflows/ci.yml)
+
 English | [中文](README.md)
 
 A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill that turns lecture recordings, transcripts, slides, textbooks and instructor hints into an auditable, exam-ready study base.
@@ -116,6 +118,10 @@ exam-prep-workflow/
 - This repository contains **no** real course videos, transcripts, slides, textbooks, instructor quotes or past exams. Keep those local; `.gitignore` excludes common media and workspace folders.
 - Mock papers are self-authored practice material, never real exam papers.
 - Use it in line with your school's academic integrity rules.
+
+## Contributing
+
+Contributions are welcome: LMS adapters for other universities, macOS/Linux testing, automated tests, documentation and translations. See [CONTRIBUTING.md](CONTRIBUTING.md) (Chinese) for setup and conventions. Use [Issues](https://github.com/PUNCKe/exam-prep-workflow/issues) for bugs and feature requests and [Discussions](https://github.com/PUNCKe/exam-prep-workflow/discussions) for questions. By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

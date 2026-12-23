@@ -6,6 +6,7 @@
 |---|---|---|
 | `doctor.py` | 检查运行环境与依赖 | `python scripts/doctor.py` |
 | `setup_deps.py` | 一次性安装全部 Python 依赖（不跑也行，脚本会按需自动装） | `python scripts/setup_deps.py` |
+| `check_repo_hygiene.py` | 检查仓库是否混入本地盘符路径（贡献者自查 / CI） | `python scripts/check_repo_hygiene.py` |
 | `new_course.py` | 新建课程库，复制模板和脚本 | `python ~/.claude/skills/exam-prep-workflow/scripts/new_course.py "./社会学概论" --course-name ... --exam-date ...` |
 | `ingest.py` | 下载、转写、纠错、更新 manifest | `python scripts/ingest.py --lecture 1 --date 2026-09-15 --topic "导论" --url "..."` |
 | `fetch.py` | 多线程分段下载器 | 由 `ingest.py` 调用，也可单独用 |

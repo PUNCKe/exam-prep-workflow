@@ -1,0 +1,61 @@
+name: Bug 报告
+description: 脚本或面板出现错误、结果不符合预期
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢报告问题。请先确认已经删掉日志里的 cookie、token、预签名直链、老师姓名等敏感信息。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及的模块
+      options:
+        - 建库 / 索引 / 打包
+        - 引用审计 check_citations.py
+        - 思维导图 make_mindmap.py
+        - 本地视频入库 ingest.py / transcribe.py
+        - 西交 LMS 下载 lms_*.py
+        - 转写面板 / 下载面板
+        - 自动化 auto_pipeline.py
+        - 依赖自动安装 _deps.py
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际结果与期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 运行 python scripts/...
+        2. 看到 ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 系统与 Python 版本
+      placeholder: "Windows 11 / Python 3.12.3，或 macOS 15 / Python 3.11"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 报错信息或日志
+      description: 贴关键几行即可，先删敏感信息
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已在仓库根目录跑过 python scripts/doctor.py 并贴出结果
+        - label: 日志中不含登录态、cookie、预签名直链、真实课程与老师信息
