@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: demo (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.12"]
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile scripts
+        run: python -m compileall -q scripts
+
+      - name: Environment check (non-blocking)
+        run: python scripts/doctor.py
+
+      - name: Citation audit on demo
+        run: python scripts/check_citations.py examples/demo_course
+
+      - name: Build index on demo
+        run: python scripts/make_index.py examples/demo_course
+
+      - name: Mind map on demo
+        run: python scripts/make_mindmap.py examples/demo_course/04_考点/mindmap.json --outdir examples/demo_course/04_考点 --name 示例课程_考点思维导图
+
+      - name: Package demo
+        run: python scripts/package_course.py examples/demo_course --out examples/demo_course/_输出文件/示例课程_最终版.zip
+
+      - name: Create a new course and build its index
+        run: |
+          python scripts/new_course.py ./ci_course --course-name "CI课程" --exam-date 2027-01-10
+          python ./ci_course/scripts/make_index.py ./ci_course
+          python ./ci_course/scripts/transcribe_status_loop.py --once
+          python ./ci_course/scripts/dashboard.py --status-dir ./ci_course/_lms --course "CI课程"
+          python ./ci_course/scripts/transcribe_dashboard.py --status-dir ./ci_course/_batch
+
+      - name: Verify no hard-coded personal paths
+        run: python scripts/check_repo_hygiene.py
